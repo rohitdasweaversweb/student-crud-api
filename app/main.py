@@ -3,6 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from app.routes.auth_routes import router as auth_router      
 from app.routes.student_routes import router as student_router
 
 
@@ -26,7 +27,8 @@ app.mount(
 )
 
 
-# Register student routes
+# Register routes
+app.include_router(auth_router)                              
 app.include_router(student_router)
 
 
