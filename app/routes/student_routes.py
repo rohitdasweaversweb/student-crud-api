@@ -47,7 +47,7 @@ async def create_student(
         student_data,
         image,
     )
-
+  
 
 # 2. Get all students
 # 2. Get all students
