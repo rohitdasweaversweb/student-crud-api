@@ -1,10 +1,16 @@
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+# from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+# from pydantic import ValidationError
+
+# from app.controllers import student_controller
+# from app.schemas.student_schema import StudentCreate, StudentUpdate
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import ValidationError
 
 from app.controllers import student_controller
 from app.schemas.student_schema import StudentCreate, StudentUpdate
-
+from app.utils.auth_dependency import get_current_user
 
 router = APIRouter(
     prefix="/api/v1/students",
@@ -44,11 +50,11 @@ async def create_student(
 
 
 # 2. Get all students
+# 2. Get all students
 @router.get("/")
-async def get_all_students():
+async def get_all_students(current_user: dict = Depends(get_current_user)):
 
     return await student_controller.get_all_students()
-
 
 # 3. Get student by ID
 @router.get("/{student_id}")
